@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <PageBanner title={project.title} subtitle={project.tagline}>
         <Link
           href="/projects"
-          className="mb-6 inline-block font-semibold text-bone/80 hover:text-ember"
+          className="mb-6 inline-block type text-sm text-bone/80 uppercase hover:text-rust-hi"
         >
           ← All projects
         </Link>
@@ -36,25 +36,24 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <article>
           <p className="max-w-[65ch] text-lg leading-relaxed">{project.summary}</p>
 
-          <h2 className="headline mt-12 text-3xl text-bone">Highlights</h2>
+          <h2 className="headline mt-12 border-b border-rust/50 pb-3 text-3xl text-bone">Highlights</h2>
           <ul className="mt-5 max-w-[65ch] space-y-4">
             {project.details.map((d) => (
               <li key={d} className="flex gap-4 leading-relaxed">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-2.5 w-2.5 shrink-0 rotate-45 bg-blood"
-                />
+                <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-rust" />
                 <span>{d}</span>
               </li>
             ))}
           </ul>
         </article>
 
-        <aside className="panel h-fit p-6 pt-7">
-          <h2 className="headline text-2xl text-blood">Built with</h2>
-          <ul className="mt-4 space-y-1.5 font-semibold">
+        <aside className="plate h-fit p-6 pt-7">
+          <h2 className="headline text-2xl text-rust-hi">Built with</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {project.tech.map((t) => (
-              <li key={t}>{t}</li>
+              <li key={t} className="label">
+                {t}
+              </li>
             ))}
           </ul>
           {(project.repo || project.live) && (
@@ -65,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 </a>
               )}
               {project.live && (
-                <a href={project.live} className="btn btn-steel justify-center">
+                <a href={project.live} className="btn btn-metal justify-center">
                   Visit site
                 </a>
               )}

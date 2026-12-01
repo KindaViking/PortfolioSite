@@ -9,8 +9,8 @@ type ProfileLink = {
   external: boolean;
 };
 
-// Big riveted-steel tiles linking to GitHub, LinkedIn and the CV.
-// A tile only appears when its link is set in lib/site.ts.
+// Rusted metal item slots linking to GitHub, LinkedIn and the CV, like an inventory screen.
+// A slot only appears when its link is set in lib/site.ts.
 export default function ProfileLinks() {
   const links: ProfileLink[] = [
     { href: site.github, label: "GitHub", icon: FaGithub, external: true },
@@ -25,15 +25,13 @@ export default function ProfileLinks() {
           <a
             href={href}
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="panel group flex h-24 w-24 flex-col items-center justify-center gap-2 text-bone sm:h-32 sm:w-32"
+            className="plate group flex h-24 w-24 flex-col items-center justify-center gap-2 text-bone sm:h-28 sm:w-28"
           >
             <Icon
               aria-hidden="true"
-              className="h-10 w-10 transition-colors group-hover:text-blood sm:h-14 sm:w-14"
+              className="h-9 w-9 transition-colors group-hover:text-rust-hi sm:h-11 sm:w-11"
             />
-            <span className="text-sm font-extrabold tracking-wide group-hover:text-ember">
-              {label}
-            </span>
+            <span className="type text-xs uppercase group-hover:text-rust-hi">{label}</span>
           </a>
         </li>
       ))}

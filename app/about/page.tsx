@@ -27,10 +27,10 @@ export default function AboutPage() {
           {/* TODO: add a few sentences in your own words: what you're into, what you want to work on next */}
         </div>
 
-        <h2 className="headline mt-16 text-4xl text-bone">Tools I use</h2>
-        <ul className="mt-6 flex max-w-3xl flex-wrap gap-2">
+        <h2 className="headline mt-16 border-b border-rust/50 pb-3 text-4xl text-bone">Tools I use</h2>
+        <ul className="mt-8 flex max-w-3xl flex-wrap gap-3">
           {tools.map((t) => (
-            <li key={t} className="btn btn-steel py-1.5 text-sm">
+            <li key={t} className="label">
               {t}
             </li>
           ))}

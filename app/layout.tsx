@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import "@fontsource/metal-mania";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/silkscreen";
+import "@fontsource/im-fell-english";
+import "@fontsource/special-elite";
+import "@fontsource/courier-prime";
+import "@fontsource/courier-prime/700.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import GrungeFilter from "@/components/GrungeFilter";
+import WornFilter from "@/components/WornFilter";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -20,7 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="relative flex min-h-full flex-col">
-        <GrungeFilter />
+        <WornFilter />
+        <div aria-hidden="true" className="crt-roll" />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
