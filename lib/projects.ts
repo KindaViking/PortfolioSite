@@ -53,6 +53,20 @@ export const projects: Project[] = [
     tech: ["Whop", "Web design", "Product design"],
     live: "https://hashed-block.whop.site",
   },
+  {
+    slug: "snarewallet",
+    title: "snareWallet",
+    tagline: "A Bitcoin wallet in Java, built on bitcoinj with a terminal UI.",
+    summary:
+      "My own Bitcoin wallet, written in Java on top of the bitcoinj library. I built the command-line interface first, then gave it a full terminal UI with Lanterna.",
+    details: [
+      "Built in Java on the bitcoinj library, with Maven managing dependencies.",
+      "Started as a command-line tool, then grew a full terminal UI built with Lanterna.",
+      "GitHub Actions CI on every push, with Dependabot and CodeQL keeping dependencies and code secure.",
+    ],
+    tech: ["Java", "Maven", "bitcoinj", "Lanterna", "GitHub Actions", "CodeQL", "Dependabot"],
+    repo: "https://github.com/KindaViking/snareWallet",
+  },
 ];
 
 export function getProject(slug: string) {

@@ -1,15 +1,13 @@
 import Link from "next/link";
-import PageBanner from "@/components/PageBanner";
+import { Board, PageTitle } from "@/components/board";
 
 export default function NotFound() {
   return (
-    <>
-      <PageBanner title="Page not found" subtitle="That page doesn't exist." />
-      <section className="mx-auto max-w-5xl px-6 py-16">
-        <Link href="/" className="btn btn-blood">
-          Back home
-        </Link>
-      </section>
-    </>
+    <Board>
+      <PageTitle title="Page not found" line="That page isn't pinned to this board." />
+      <Link href="/" className="ticket lift mt-10 inline-block" style={{ rotate: "-1.5deg" }}>
+        Back home
+      </Link>
+    </Board>
   );
 }

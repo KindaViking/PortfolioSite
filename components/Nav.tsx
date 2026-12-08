@@ -1,42 +1,40 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
+import { sections } from "@/lib/sections";
 
-const links = [
-  { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
-];
-
-// A bare menu across the top, like a pause screen. Hovering a link shows the menu cursor.
+// The menu across the top of every page. The current section is underlined in sign yellow,
+// and LinkedIn is always visible, as the Careers Lab brief requires.
 export default function Nav() {
+  const path = usePathname();
+
   return (
-    <header className="absolute inset-x-0 top-0 z-20">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-5 sm:px-6">
-        <Link
-          href="/"
-          className="font-title text-xl whitespace-nowrap text-bone hover:text-rust-hi sm:text-2xl"
-        >
-          {site.name}
-        </Link>
-        <ul className="type flex gap-3 text-xs text-bone uppercase sm:gap-7 sm:text-sm">
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className="group flex items-center gap-1.5 hover:text-rust-hi">
-                <span aria-hidden="true" className="hidden opacity-0 group-hover:opacity-100 sm:inline">
-                  ▶
-                </span>
-                {link.label}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <a href={site.github} className="group flex items-center gap-1.5 hover:text-rust-hi">
-              <span aria-hidden="true" className="hidden opacity-0 group-hover:opacity-100 sm:inline">
-                ▶
-              </span>
-              GitHub
-            </a>
-          </li>
-        </ul>
+    <header className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-7 gap-y-3.5 px-8 py-5 text-cream">
+      <Link href="/" className="font-serif text-[22px] font-bold">
+        {site.name}
+      </Link>
+      <nav
+        aria-label="Portfolio sections"
+        className="flex flex-wrap items-center gap-x-[22px] gap-y-2.5 font-cond text-sm font-semibold tracking-[0.12em] uppercase"
+      >
+        {sections.map((s) => {
+          const current = s.href === "/" ? path === "/" : path.startsWith(s.href);
+          return (
+            <Link
+              key={s.href}
+              href={s.href}
+              aria-current={current ? "page" : undefined}
+              className={`pb-[3px] hover:text-[#f0d58a] ${current ? "border-b-2 border-[#f0d58a] text-[#f0d58a]" : ""}`}
+            >
+              {s.label}
+            </Link>
+          );
+        })}
+        <a href={site.linkedin} className="bg-[#c9d6df] px-3 py-1.5 tracking-[0.12em] text-ink hover:bg-[#dbe5ec]">
+          LinkedIn ↗
+        </a>
       </nav>
     </header>
   );

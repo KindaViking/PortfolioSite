@@ -1,4 +1,4 @@
-// Tools shown on the About page. The footer HUD counts these too.
+// Skills shown on the home page Key skills card.
 export const tools = [
   "Java",
   "TypeScript",

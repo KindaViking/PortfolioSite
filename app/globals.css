@@ -1,348 +1,294 @@
 @import "tailwindcss";
 
 /*
-  A fog-bound town in a late-90s horror game: grey mist, film grain, rust and old paper.
+  A ranger-station notice board: a green painted plank wall in a dark wood frame,
+  with notes, index cards, sticky notes and photos pinned and taped to it,
+  and routed wooden forest-service signs for headings.
 
   Palette
-  dark   #0c0b0a  page background
-  soot   #1a1816  panels
-  fog    #8b8a84  the mist
-  ash    #8a857a  secondary text
-  bone   #d9d4c7  main text
-  paper  #c4bca6  notes and labels
-  ink    #1f1b16  text on paper
-  rust   #8a3b1d  accents, metal
-  blood  #6e1410  danger, primary actions
+  forest  #14211a  page background
+  board   #2c4636  the painted wall
+  frame   #4a3220  wood frame and signposts
+  sign    #6b4a2e  routed sign wood, with #f0d58a lettering
+  ink     #1f2a44  text on paper
+  cream   #ebe4d1  text on the dark background
+  legal   #ecdfa0  legal pad paper
+  card    #fbfaf3  index card
+  red     #9e2f2a  tickets, pins, placeholders
+  fir     #2f5a46  green pins and bullets
 */
-:root {
-  --dark: #0c0b0a;
-  --soot: #1a1816;
-  --fog: #8b8a84;
-  --ash: #8a857a;
-  --bone: #d9d4c7;
-  --paper: #c4bca6;
-  --ink: #1f1b16;
-  --rust: #8a3b1d;
-  --rust-hi: #b0552b;
-  --blood: #6e1410;
-}
 
 @theme inline {
-  --color-dark: var(--dark);
-  --color-soot: var(--soot);
-  --color-fog: var(--fog);
-  --color-ash: var(--ash);
-  --color-bone: var(--bone);
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-rust: var(--rust);
-  --color-rust-hi: var(--rust-hi);
-  --color-blood: var(--blood);
-  --font-sans: "Courier Prime", ui-monospace, monospace;
-  --font-title: "IM Fell English", Georgia, serif;
-  --font-type: "Special Elite", "Courier Prime", monospace;
+  --color-forest: #14211a;
+  --color-ink: #1f2a44;
+  --color-cream: #ebe4d1;
+  --color-red: #9e2f2a;
+  --color-fir: #2f5a46;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-sign: "Zilla Slab", Georgia, serif;
+  --font-cond: "Barlow Condensed", "Barlow", sans-serif;
+  --font-type: "Special Elite", ui-monospace, monospace;
 }
 
+@layer base {
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--dark);
-  color: var(--bone);
+  background: #14211a;
+  color: #1f2a44;
   font-family: var(--font-sans);
-  /* phosphor bloom on light text */
-  text-shadow: 0 0 5px rgb(217 212 199 / 0.22);
-}
-
-/* Film grain over everything, jittered a few times a second so it crawls like old video */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.16;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.5s steps(4) infinite;
-}
-
-/* The CRT: scanlines, an RGB phosphor mask and a heavy vignette where the tube curves away */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 59;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.3) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(
-      90deg,
-      rgb(255 0 0 / 0.035) 0 1px,
-      rgb(0 255 0 / 0.035) 1px 2px,
-      rgb(0 0 255 / 0.035) 2px 3px
-    ),
-    radial-gradient(ellipse 75% 70% at center, transparent 55%, rgb(0 0 0 / 0.85) 100%);
-  box-shadow: inset 0 0 120px rgb(0 0 0 / 0.9);
-}
-
-/* The faint bright band that rolls down an old TV */
-.crt-roll {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  height: 18vh;
-  z-index: 58;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.035), transparent);
-  animation: crt-roll 9s linear infinite;
-}
-
-@keyframes crt-roll {
-  from {
-    transform: translateY(-20vh);
-  }
-  to {
-    transform: translateY(110vh);
-  }
-}
-
-@keyframes grain {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-6%, 4%);
-  }
-  50% {
-    transform: translate(5%, -7%);
-  }
-  75% {
-    transform: translate(-3%, -4%);
-  }
-  100% {
-    transform: translate(4%, 6%);
-  }
 }
 
 ::selection {
-  background: var(--blood);
-  color: var(--bone);
+  background: #f0d58a;
+  color: #1f2a44;
 }
 
 :focus-visible {
-  outline: 2px dashed var(--rust-hi);
+  outline: 2px solid #f0d58a;
   outline-offset: 3px;
 }
 
-/* Old print serif for headings */
-.headline {
-  font-family: var(--font-title);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  /* the colour channels not quite lining up, like a cheap composite cable */
-  text-shadow:
-    -1px 0 rgb(255 40 40 / 0.4),
-    1px 0 rgb(40 160 255 / 0.35),
-    0 0 8px rgb(217 212 199 / 0.25);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* The name: worn print, roughed up by the #worn SVG filter, bleeding into the fog */
-.wordmark {
-  font-family: var(--font-title);
-  color: var(--bone);
-  filter: url(#worn);
-  text-shadow:
-    -2px 0 rgb(255 40 40 / 0.45),
-    2px 0 rgb(40 160 255 / 0.4),
-    0 0 14px rgb(217 212 199 / 0.3),
-    0 3px 0 rgb(0 0 0 / 0.9);
 }
 
-/* Typewriter labels */
-.type {
-  font-family: var(--font-type);
-  letter-spacing: 0.06em;
+@layer components {
+/* The board itself */
+.board {
+  max-width: 1240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border: 16px solid #4a3220;
+  outline: 2px solid #0c140f;
+  padding: 48px 48px 72px;
+  background-color: #2c4636;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 118px, rgb(0 0 0 / 0.3) 118px 120px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 2px, transparent 2px 9px);
 }
 
-/* Rusted metal plate */
-.plate {
-  position: relative;
-  background:
-    radial-gradient(circle at 9px 9px, #3a2a20 2px, transparent 2.5px),
-    radial-gradient(circle at calc(100% - 9px) 9px, #3a2a20 2px, transparent 2.5px),
-    radial-gradient(circle at 9px calc(100% - 9px), #3a2a20 2px, transparent 2.5px),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #3a2a20 2px, transparent 2.5px),
-    radial-gradient(ellipse 40% 30% at 80% 90%, rgb(138 59 29 / 0.35), transparent),
-    radial-gradient(ellipse 30% 25% at 10% 20%, rgb(138 59 29 / 0.25), transparent),
-    linear-gradient(180deg, #24211e, var(--soot));
-  border: 1px solid #2e2925;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.04),
-    inset 0 -2px 0 rgb(0 0 0 / 0.6),
-    4px 4px 0 #000;
+@media (max-width: 640px) {
+  .board {
+    border-width: 10px;
+    padding: 36px 18px 56px;
+  }
 }
 
-a.plate:hover,
-a.plate:focus-visible {
-  border-color: var(--rust);
-  box-shadow:
-    inset 0 0 0 1px rgb(138 59 29 / 0.6),
-    4px 4px 0 #000;
+/* Pushpins */
+.pin {
+  position: absolute;
+  top: -9px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #a8322d;
+  box-shadow: 2px 3px 0 rgb(8 16 11 / 0.5);
 }
 
-/* An aged paper note, like the memos you find lying around */
-.note {
-  position: relative;
-  color: var(--ink);
-  text-shadow: none;
-  background:
-    radial-gradient(ellipse 35% 25% at 85% 80%, rgb(110 70 30 / 0.28), transparent 70%),
-    radial-gradient(ellipse 20% 15% at 15% 90%, rgb(90 20 15 / 0.18), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgb(255 255 240 / 0.25), transparent),
-    linear-gradient(175deg, #cfc7b0, #b8ae94);
-  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.75);
-  transition:
-    transform 0.25s,
-    filter 0.25s;
-}
-
-/* a strip of tape holding the note up */
-.note::before {
+.pin::after {
   content: "";
   position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 84px;
+  top: 4px;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e07a6f;
+}
+
+.pin-green {
+  background: #2f5a46;
+}
+
+.pin-green::after {
+  background: #6fa58a;
+}
+
+.pin-amber {
+  background: #c98a24;
+}
+
+.pin-amber::after {
+  background: #f0c56e;
+}
+
+/* A strip of tape */
+.tape {
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 45px);
+  width: 90px;
   height: 22px;
-  translate: -50% 0;
-  rotate: -3deg;
-  background: rgb(200 195 170 / 0.55);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  background: rgb(225 219 198 / 0.9);
 }
 
-a.note:nth-child(odd) {
-  rotate: -0.6deg;
+/* A routed wooden forest-service sign */
+.sign {
+  display: inline-block;
+  color: #f0d58a;
+  font-family: var(--font-sign);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 34px;
+  border: 3px solid #3e2a18;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 13px 50%, #2a1c10 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 13px) 50%, #2a1c10 3px, transparent 3.5px),
+    repeating-linear-gradient(180deg, rgb(255 220 170 / 0.06) 0 3px, transparent 3px 10px),
+    #6b4a2e;
+  box-shadow: 4px 4px 0 rgb(8 16 11 / 0.55);
 }
 
-a.note:nth-child(even) {
-  rotate: 0.5deg;
+/* An arrow-shaped plank on the signpost */
+.sign-arrow {
+  box-shadow: none;
+  font-size: 16px;
+  width: 290px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-a.note:hover,
-a.note:focus-visible {
-  transform: translateY(-3px);
-  filter: sepia(0.35) brightness(0.92);
+.sign-right {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  padding: 9px 44px 9px 22px;
 }
 
-/* Buttons: stamped metal tags */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
+.sign-left {
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%);
+  padding: 9px 22px 9px 44px;
+  margin-left: 24px;
+}
+
+/* A yellow legal pad sheet: blue rules and a red margin */
+.legal {
+  position: relative;
+  color: #1f2a44;
+  padding: 30px 30px 26px 60px;
+  background:
+    linear-gradient(90deg, transparent 38px, #c25a5a 38px, #c25a5a 40px, transparent 40px),
+    repeating-linear-gradient(180deg, transparent 0 27px, #a9b3c8 27px 28px) 0 14px / 100% 100% no-repeat,
+    #ecdfa0;
+  box-shadow: 8px 8px 0 rgb(8 16 11 / 0.6);
+}
+
+/* A plain index card */
+.idx {
+  position: relative;
+  color: #1f2a44;
+  padding: 28px 28px 24px;
+  background: #fbfaf3;
+  box-shadow: 6px 6px 0 rgb(8 16 11 / 0.5);
+}
+
+/* A lined index card, for the name */
+.idx-lined {
+  background:
+    linear-gradient(180deg, transparent 30px, #d98b86 30px, #d98b86 32px, transparent 32px),
+    repeating-linear-gradient(180deg, transparent 0 31px, #bccadd 31px 32px) 0 32px / 100% 100% no-repeat,
+    #fbfaf3;
+}
+
+/* A small sticky note, used for links */
+.sticky {
+  position: relative;
+  display: block;
+  padding: 22px 22px 16px;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgb(8 16 11 / 0.45);
+}
+
+/* A small typed paper label, used for skills and tech */
+.lbl {
+  display: inline-block;
+  padding: 5px 11px;
   font-family: var(--font-type);
+  font-size: 15px;
+  box-shadow: 2px 2px 0 rgb(8 16 11 / 0.25);
+}
+
+/* The red ticket-stub button */
+.ticket {
+  position: relative;
+  display: inline-block;
+  padding: 14px 30px 14px 26px;
+  background: #9e2f2a;
+  color: #f4efe2;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 rgb(8 16 11 / 0.5);
+  border-left: 3px dashed #f4efe2;
+}
+
+/* A Polaroid */
+.polaroid {
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px 12px 40px;
+  background: #f7f5ee;
+  box-shadow: 6px 6px 0 rgb(8 16 11 / 0.5);
+}
+
+.polaroid-captioned {
+  padding-bottom: 16px;
+}
+
+/* Where something still needs filling in */
+.ph {
+  background: rgb(158 47 42 / 0.08);
+  border: 1px dashed #9e2f2a;
+  color: #9e2f2a;
+  padding: 1px 6px;
+  font-family: var(--font-type);
+  font-size: 0.92em;
+}
+
+/* Small grey caps above an answer */
+.field-label {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 14px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.95rem;
-  border: 1px solid;
-  transition:
-    background 0.2s,
-    color 0.2s;
+  color: #5a6478;
 }
 
-.btn-blood {
-  background: linear-gradient(180deg, #7d1a14, var(--blood));
-  border-color: #3a0a08;
-  color: var(--bone);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    4px 4px 0 #000;
-}
-
-.btn-blood:hover {
-  background: var(--rust);
-}
-
-.btn-metal {
-  background: linear-gradient(180deg, #2b2724, #1a1816);
-  border-color: #3d3530;
-  color: var(--bone);
-  box-shadow: 4px 4px 0 #000;
-}
-
-.btn-metal:hover {
-  border-color: var(--rust);
-  color: var(--rust-hi);
-}
-
-/* A typed paper label, used for tools */
-.label {
-  display: inline-block;
-  padding: 0.2rem 0.7rem;
+.typed {
   font-family: var(--font-type);
-  font-size: 0.85rem;
-  color: var(--ink);
-  text-shadow: none;
-  background: linear-gradient(175deg, #cdc5ae, #b5ab91);
-  box-shadow: 3px 3px 0 rgb(0 0 0 / 0.7);
 }
 
-.label:nth-child(3n) {
-  rotate: -1deg;
+.lift {
+  transition: translate 0.15s;
 }
 
-.label:nth-child(3n + 1) {
-  rotate: 0.8deg;
+.lift:hover {
+  translate: 0 -3px;
 }
 
-/* A rusted grate used to divide sections */
-.grate {
-  height: 14px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 10px, rgb(0 0 0 / 0.7) 10px 12px),
-    linear-gradient(180deg, #4a2615, #2a1a12 50%, #3d1d10);
-  border-block: 1px solid #120c09;
-}
-
-/* Radio static bars in the footer */
-.static-bar {
-  animation: static 0.35s steps(3) infinite;
-  transform-origin: bottom;
-}
-
-@keyframes static {
-  0% {
-    transform: scaleY(0.3);
-  }
-  33% {
-    transform: scaleY(1);
-  }
-  66% {
-    transform: scaleY(0.55);
-  }
-}
-
-/* Fade in from black, like a scene starting */
-.scene-in {
-  animation: scene-in 2.2s ease-out both;
-}
-
-@keyframes scene-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  .crt-roll,
-  .static-bar,
-  .scene-in {
-    animation: none;
+  .lift {
+    transition: none;
+  }
+
+  .lift:hover {
+    translate: none;
   }
 }
