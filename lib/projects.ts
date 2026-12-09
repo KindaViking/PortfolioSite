@@ -62,6 +62,7 @@ export const projects: Project[] = [
     details: [
       "Built in Java on the bitcoinj library, with Maven managing dependencies.",
       "Started as a command-line tool, then grew a full terminal UI built with Lanterna.",
+      "The terminal UI generates a wallet seed phrase and uses the wallet's keys to send and receive coins on Bitcoin's Signet test network, funded from faucets.",
       "GitHub Actions CI on every push, with Dependabot and CodeQL keeping dependencies and code secure.",
     ],
     tech: ["Java", "Maven", "bitcoinj", "Lanterna", "GitHub Actions", "CodeQL", "Dependabot"],

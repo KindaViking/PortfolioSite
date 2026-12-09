@@ -39,8 +39,22 @@ export const learnMore = {
       withOthers:
         "I believe it helps instil a certain attitude amongst the team, which makes for a more productive environment to work and innovate in.",
     },
-    { name: "Diligence", why: todo("YOUR WORDS"), example: todo("A TIME YOU SHOWED IT"), withOthers: todo("YOUR WORDS") },
-    { name: "Gratitude", why: todo("YOUR WORDS"), example: todo("A TIME YOU SHOWED IT"), withOthers: todo("YOUR WORDS") },
+    {
+      name: "Curiosity",
+      why: "In the world of AI, I believe the unique thought of the human mind is more important than ever. As a software engineer, at a time when a program can write better boilerplate code than most developers in less time, what sets us apart from any LLM or other developer is our own unique perspective. In life, we should be open to experience and willing to learn, because it is this curiosity that gives us our own unique outlook on the problems we encounter.",
+      example:
+        "I became interested in Bitcoin because of a story I heard about my cousin from around 2010, when he begged his parents to spend all of his Communion money on this newfangled type of \"crypto\" currency. That story stuck with me, and it made me want to understand what Bitcoin actually was. I began reading about how the network works and ended up going down rabbit hole after rabbit hole: how transactions are verified, why it has no central authority, and how people around the world maintain it together. That exploration deepened my interest in free software and the open-source community, and it led me to build Bitcoin-adjacent projects of my own, such as snareWallet.",
+      withOthers:
+        "This curiosity, and the ethos I have developed through it, helps me to be more open-minded to new ideas and concepts, and to approach the way I build with a more communal mindset: software should not try to maliciously profit from its users.",
+    },
+    {
+      name: "Gratitude",
+      why: "Nothing I've done so far has been done alone. My family worked hard so I could have the chances I have now, and every team I've been part of, from the coffee bar to the hackathon, has carried me as much as I've carried it. Remembering that keeps me humble and makes me want to give back.",
+      example:
+        "During my gap year I worked at Krem Gelateria as a senior staff member specialising in barista work. One Saturday we were badly short-staffed, and I kept the coffee bar running through a rush we'd normally need five people for. My boss was so grateful that he gave me an extra day off and stepped in himself the next week to say thank you. That small gesture meant more to me than any pay rise, and it showed me how much real thanks can do for a team.",
+      withOthers:
+        "I make a point of thanking the people I work with, by name and for something specific, whether it's a bandmate who covered a set or a teammate who fixed a bug. People work harder for a team that notices them.",
+    },
   ] satisfies Value[],
 };
 
@@ -58,13 +72,19 @@ export type Talk = {
 
 export const talks: Talk[] = [
   {
-    speaker: "George Dierberger",
-    when: "Talk",
-    notes: null,
-    keyMessage: todo("THE MAIN TAKEAWAY"),
-    surprised: todo("YOUR WORDS"),
-    challenged: todo("YOUR WORDS"),
-    careerImpact: todo("YOUR WORDS"),
+    speaker: "Dr George Dierberger",
+    when: "Entrepreneurship talk",
+    notes: [
+      "Dr Dierberger spoke to us less about the actual programming side of our careers and more about the business side of it. After all, if you want to create a startup, you must have a good idea and a way to go about working on it, not just be able to write lots of solid code. George gave us lots of thought-provoking insights into entrepreneurship and fostering creative ideas in business.",
+    ],
+    keyMessage:
+      "With so many different things to cloud our minds as entrepreneurs, I took from this talk the true importance of giving our minds space to let ideas bloom.",
+    surprised:
+      "The most surprising part of Dr Dierberger's talk was his anecdote about the Disney film The Emperor's New Groove. He spoke about the success Disney had in the prior years with their blockbuster hits, but when it came time to replicate that with this movie, the focus was less on making the best film they could and more on hitting box office goals. As a result, they made a lacklustre film that flopped and didn't meet those goals at all. One shouldn't let monetary gain be the motivation; you should seek to make the best work you can, and only then will the success follow.",
+    challenged:
+      "That a good idea needs room as much as it needs effort. I tend to measure progress by how much I'm building, but the talk made the case that creative ideas come from giving your mind space, not from filling every hour.",
+    careerImpact:
+      "If I start a company one day, I want it driven by making the best product I can, not by revenue targets, and I'll protect time to step back and think rather than only execute.",
   },
   {
     speaker: "Roisin Lyons",
@@ -134,13 +154,13 @@ export const talks: Talk[] = [
       "**Don't:** make them up or get AI to make them up for you, go too far back into the past, learn them off by heart",
     ],
     keyMessage:
-      "Structure is what makes an interview answer work: build it from blocks and the STAR (R) method, practise out loud, and never learn answers off by heart.",
+      "Structure is what makes an interview answer work: build it from blocks and the STARR method, practise out loud, and never learn answers off by heart.",
     surprised:
       "Being told never to learn answers off by heart, which goes against how I'd usually prepare for anything.",
     challenged:
-      "Keeping my examples direct. My instinct is to build the scene, but STAR (R) puts the focus on what I actually did and what came of it, with a number where possible.",
+      "Keeping my examples direct. My instinct is to build the scene, but STARR puts the focus on what I actually did and what came of it, with a number where possible.",
     careerImpact:
-      "I'm using the building block approach and STAR (R) to prepare for my mock interviews on 9 and 16 December, practising out loud with real examples from my work and projects.",
+      "I'm using the building block approach and STARR to prepare for my mock interview on the 9th of December, practising out loud with real examples from my work and projects.",
   },
   {
     speaker: "Tines hackathon Q&A",
@@ -157,7 +177,7 @@ export const talks: Talk[] = [
     challenged:
       "I value programming done by hand, so this pushed me to think about where my value lies: understanding systems deeply enough to guide and check the tools, not just typing code.",
     careerImpact:
-      "I'll keep taking projects seriously and going to hackathons and events like this one, where our team won “Most technically impressive”, because that's where I meet people and show what I can do.",
+      "I'll keep taking projects seriously and going to hackathons and events like this one, where our team won “Most technically impressive”, because that's where I meet people and show what I can do. Especially after this victory, I feel far more motivated to compete and try my hardest at events like this.",
     photo: {
       src: "/images/tines-talk.jpg",
       alt: "The Tines team presenting to ISE students during the hackathon",
@@ -177,7 +197,7 @@ export const industry = {
   },
   mockInterviews: {
     slots: ["Slot 1 · Wed 9 Dec", "Slot 2 · Wed 16 Dec"],
-    note: todo("HOW YOU PREPARED, OR WHAT YOU TOOK FROM THEM") as Text,
+    note: "I'm preparing with the building block approach and STARR method from Sinead English's session, practising my answers out loud rather than learning them off by heart." as Text,
   },
 };
 
@@ -197,20 +217,25 @@ export const activities: Activity[] = [
     title: "Music Society",
     summary:
       "I play the society's weekly traditional Irish sessions and its open mic, and help organise gigs with other members, both on campus and in town.",
-    contribution: todo("YOUR WORDS"),
-    impactOnOthers: todo("YOUR WORDS"),
-    impactOnMe: todo("YOUR WORDS"),
-    skills: todo("YOUR WORDS"),
+    contribution:
+      "I've played many different instruments for a long time, but my first was the mandolin, at around age 10. It became my life's passion outside the programming world, and it's still the thing that grounds me in the busy world of ISE. I don't get to play as much as I'd like any more, but I'm still heavily involved with the Music Society here at UL. I've played many styles: bass in a blues rock trio, guitar in a trad folk group and lead guitar in a groove metal band. Now I mainly play the styles I've loved the longest, bluegrass and trad, and I play regular gigs on the five-string banjo in venues like Pharmacia with a fellow society member. I also help organise and manage the trad side of the society: I gather tune lists and sets for the weekly trad session we host in Stables, and I help register attendance at the weekly open mic with another ISE student who's also a Music Soc member.",
+    impactOnOthers:
+      "The tune lists and sets I put together give everyone at the weekly trad session something to play from, so newer players can join in instead of sitting out. Running attendance at the open mic helps it run smoothly, so more people get a turn on stage.",
+    impactOnMe:
+      "Helping plan these events has certainly improved my multitasking and organisation, but more than anything, learning how to network has been my biggest takeaway. Finding new people to play music with means meeting strangers and negotiating, which is a hugely useful skill in ISE. I love playing experimental and innovative music, and finding like-minded people who are on the same page about what we should write and play is reflected directly in software development. Recruiting members for a new band with a particular vision is exactly like embarking on a new startup.",
+    skills: "Multitasking, organisation, networking and negotiating.",
     photo: todo("PHOTO FROM A SESSION, OPEN MIC OR GIG"),
   },
   {
     title: "Tines hackathon: headCount",
     summary:
       "Our team entry, headCount: themed private-event invites that collect payments, built on Tines. It won the **Most technically impressive** prize.",
-    contribution: todo("YOUR WORDS"),
-    impactOnOthers: todo("YOUR WORDS"),
-    impactOnMe: todo("YOUR WORDS"),
-    skills: todo("YOUR WORDS"),
+    contribution: "Organiser and team member: I helped pull the team together and keep us on track through the build and our pitch and demo.",
+    impactOnOthers:
+      "Keeping the team organised meant everyone could focus on their part of the build, and together we produced something that won Most technically impressive.",
+    impactOnMe:
+      "Winning gave me real confidence in what I can build under pressure, and it has made me far more motivated to compete at events like this.",
+    skills: "Teamwork, organising a team under time pressure, building automated workflows in Tines, and pitching a product with a live demo.",
     photo: {
       src: "/images/tines-prize.jpg",
       alt: "Callum and his team holding the Most technically impressive certificate",
@@ -220,10 +245,13 @@ export const activities: Activity[] = [
   {
     title: "Whop hackathon: HashedBlock",
     summary: "My Whopathon entry: a crypto education platform, built for the Whop hackathon.",
-    contribution: todo("YOUR WORDS"),
-    impactOnOthers: todo("YOUR WORDS"),
-    impactOnMe: todo("YOUR WORDS"),
-    skills: todo("YOUR WORDS"),
+    contribution:
+      "HashedBlock is a lighthearted, shelved project made with the Whop AI tool during John Hill's visit to ISE on behalf of Whop. The Whopathon had us building businesses and software at the same time, and I felt compelled to make this crypto education platform because of a problem I've faced myself: Bitcoin and crypto are quite verbose in their whitepapers, and as a free software guy, I believe they should be accessible to anyone. HashedBlock seeks to solve that. I found the Whop tools massively intuitive and easy to start with, so you can let your ideas do the work.",
+    impactOnOthers:
+      "It's aimed at anyone put off by how dense Bitcoin and crypto writing can be, giving them a plain-language way into the subject.",
+    impactOnMe:
+      "It was my first time building a business and its software at the same time, and it showed me that an idea doesn't need a huge build to be tested.",
+    skills: "Product thinking, rapid prototyping with no-code tools, and explaining technical subjects simply.",
     photo: todo("PHOTO OR SCREENSHOT"),
   },
 ];
@@ -236,25 +264,32 @@ export const development: Development[] = [
     project: "SystemFetch",
     slug: "systemfetch",
     situation: "A Linux system fetch tool in Java, reading /proc and /sys directly.",
-    learning: todo("WHAT YOU LEARNED"),
-    application: todo("HOW YOU'VE APPLIED IT, OR WILL"),
-    nextStep: todo("WHAT DEVELOPMENT REMAINS"),
+    learning:
+      "A better understanding of building a standalone system, and of how Linux treats and stores data about its devices: exactly what it knows about the system it runs on.",
+    application:
+      "Knowing where Linux keeps its system information means I can find and debug problems on my own machines much faster, and it gave me the confidence to build other standalone tools like snareWallet.",
+    nextStep: "Adding the SVG graphs we have planned, so the tool can show system usage visually rather than just as text.",
   },
   {
     project: "Space Blog",
     slug: "space-blog",
     situation: "A space-themed Astro blog with a full CI/CD pipeline on AWS.",
-    learning: todo("WHAT YOU LEARNED"),
-    application: todo("HOW YOU'VE APPLIED IT, OR WILL"),
-    nextStep: todo("WHAT DEVELOPMENT REMAINS"),
+    learning:
+      "The majesty of CI/CD pipelines. This was my formal introduction to a workflow like this through GitHub, and all the tools at my disposal blew my mind.",
+    application:
+      "I'll use this kind of workflow in every project I work on from now on. It's a highly customisable, intuitive way to build and ship code from your own system.",
+    nextStep: "The blog itself is finished. Its pipeline is now the template I start new projects from.",
   },
   {
     project: "snareWallet",
     slug: "snarewallet",
     situation: "A Bitcoin wallet in Java, built on bitcoinj with a terminal UI.",
-    learning: todo("WHAT YOU LEARNED"),
-    application: todo("HOW YOU'VE APPLIED IT, OR WILL"),
-    nextStep: todo("WHAT DEVELOPMENT REMAINS"),
+    learning:
+      "How public and private key cryptography works in practice, and how to develop securely on my own machine against a network as powerful as Bitcoin Core.",
+    application:
+      "I've built a working terminal UI that generates a wallet seed phrase and uses the wallet's public and private keys to send and receive coins on Bitcoin's Signet test network, funded from faucets.",
+    nextStep:
+      "Ultimately, I want to strengthen the project's security, build a GUI and a cleaner build to make it easier to use, and then connect it to Mainnet to send and receive real sats for the first time.",
   },
 ];
 
@@ -262,23 +297,50 @@ export const development: Development[] = [
 export type Goal = { goal: Text; why: Text; actions: Text; target: Text };
 
 export const goals: Goal[] = [
-  { goal: "Bigger LinkedIn presence: posts, comments etc", why: todo("YOUR WORDS"), actions: todo("MEASURABLE STEPS"), target: todo("DATE") },
-  { goal: "Find a problem and try to come up with an idea for a startup", why: todo("YOUR WORDS"), actions: todo("MEASURABLE STEPS"), target: todo("DATE") },
-  { goal: "Work with as many different companies as I can through residency", why: todo("YOUR WORDS"), actions: todo("MEASURABLE STEPS"), target: todo("DATE") },
-  { goal: todo("A FOURTH GOAL, OR DELETE"), why: todo("YOUR WORDS"), actions: todo("MEASURABLE STEPS"), target: todo("DATE") },
+  {
+    goal: "Bigger LinkedIn presence: posts, comments etc",
+    why: "Employers and people in the years above me will look me up, so my real work should be visible, without LinkedIn replacing the work itself.",
+    actions: "Post once for every project I finish or event I take part in, and connect with every speaker and teammate I meet.",
+    target: "One post a month, from January 2027",
+  },
+  {
+    goal: "Find a problem and try to come up with an idea for a startup",
+    why: "Startups match my ethos of ownership and responsibility, and Dr Dierberger's talk showed me good ideas need space to grow.",
+    actions: "Keep a running list of problems I run into, talk to five people affected by the best one, and build a small prototype.",
+    target: "September 2027",
+  },
+  {
+    goal: "Work with as many different companies as I can through residency",
+    why: "Gillian Place's advice: residency is the time to experiment and find where I actually fit, from startups to multinationals.",
+    actions: "Apply to a mix of company sizes, and write a short reflection after each residency on what suited me and what didn't.",
+    target: "By the end of my first residency",
+  },
+  {
+    goal: "Take snareWallet to Mainnet",
+    why: "Sending real sats with software I wrote myself is the best test of everything I've learned about security and cryptography.",
+    actions: "Harden the wallet's security, add a GUI and a cleaner build, then make a first small Mainnet transaction.",
+    target: "December 2027",
+  },
 ];
 
 export type Resource = { title: Text; why: Text; href?: string };
 
-export const readingList: Resource[] = Array.from({ length: 5 }, () => ({
-  title: todo("TITLE, AUTHOR OR LINK"),
-  why: todo("ONE-LINE NOTE ON WHY"),
-}));
+export const readingList: Resource[] = [
+  { title: "Kitchen Confidential – Anthony Bourdain", why: "A blunt look at hard graft and kitchen culture that reminds me what real work and a good team look like." },
+  { title: "Refactoring – Martin Fowler, with Kent Beck", why: "The standard guide to improving existing code safely, one small step at a time." },
+  { title: "CoRecursive (podcast)", why: "Interviews with the people behind real software, showing how good engineers think and what they learned the hard way." },
+  { title: "The Creative Act – Rick Rubin", why: "On creativity and giving ideas space to grow, which ties in with what Dr Dierberger said about entrepreneurship." },
+  { title: "Free as in Freedom – Sam Williams", why: "The story of Richard Stallman and the free software movement that shaped my own beliefs about software." },
+];
 
 export const lookingBack = {
-  identity: todo("YOUR WORDS") as Text,
-  impression: todo("YOUR WORDS") as Text,
-  stillDeveloping: todo("YOUR WORDS") as Text,
-};
+  identity:
+    "I started the module thinking of myself as someone who just writes code. The talks and the hackathon showed me that a software engineer is also a teammate, a communicator and someone who represents ISE, and that my values, like free software, are part of my professional identity, not separate from it.",
+  impression:
+    "Someone driven, honest and dependable who takes real pride in their work, cares about building software that serves its users, and brings a team together rather than going it alone.",
+  stillDeveloping:
+    "Networking and making my work visible, getting more comfortable in interviews through practice, and learning to give my ideas space instead of only measuring progress by how much I build.",
+} as { identity: Text; impression: Text; stillDeveloping: Text };
 
-export const aiDeclaration: Text = todo("WHICH AI TOOLS YOU USED AND WHY, AS THE BRIEF REQUIRES");
+export const aiDeclaration: Text =
+  "I used Claude (Anthropic) while preparing this portfolio. It designed and coded the website, checked my writing for spelling and grammar, and drafted parts of the reflective text from my own notes and answers, including the talk reflections, some value examples, my goals and the reading list notes. I reviewed and edited everything, and the experiences, opinions and notes are my own.";
