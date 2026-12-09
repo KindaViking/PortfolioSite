@@ -11,13 +11,13 @@ export const isTodo = (t: unknown): t is Todo => typeof t === "object" && t !== 
 // ---------- 1. About me (home) ----------
 export const about = {
   bio:
-    "I'm a proud first-year student of Immersive Software Engineering at UL. As a software engineer, I like building highly efficient systems close to the metal and shipping them with the care and attention they deserve. Through my Doom Emacs lifestyle, I prioritise speed, ergonomics and direct, ultra-secure CI/CD pipelines between my local work and the shipped product. One more thing about me: I believe in the old-school open-source ethos, that programmers and users should have control over their software, not the other way around, and that it should be for the many, not the few. This is one of the reasons I believe so much in the GNU Project, Linux and the talent of real programming done by hand.",
+    "I'm a proud first-year student of Immersive Software Engineering at UL. As a software engineer, I like building highly efficient systems close to the metal and shipping them with the care and attention they deserve. Through my Doom Emacs workflow, I prioritise speed, ergonomics and direct, ultra-secure CI/CD pipelines between my local work and the shipped product. I also believe in the original open-source ethos: that programmers and users should have control over their software, not the other way around, and that it should be for the many, not the few. This is one of the reasons I believe so much in the GNU Project, Linux and the craft of programming by hand.",
   quote: {
     text: "When we speak of free software, we are referring to freedom, not price.",
     by: "Richard M. Stallman",
   },
   careerInterests:
-    "In my career, I would love the opportunity to work with colossal multinational software giants such as Stripe, Intel or Openchip, but I would also love to take the ISE opportunity to work with some startups too. Startups align so much with my ethos: direct ownership, responsibility and control would inspire me while working on tasks, and you really get a sense of that at a smaller company. My dream one day, however, would be to work on a really important open-source titan like the Linux kernel, Bitcoin Core, or maybe even the Go language or the GNU Project.",
+    "In my career, I would love the opportunity to work with large multinational technology companies such as Stripe, Intel or Openchip, but I would also love to take the ISE opportunity to work with some startups too. Startups align closely with my ethos: the direct ownership, responsibility and control you get at a smaller company would motivate me in my work. My dream one day, however, would be to work on a major open-source project such as the Linux kernel, Bitcoin Core, or maybe even the Go language or the GNU Project.",
   photo: { src: "/images/callum.jpg", alt: "Callum Bourke" },
 };
 
@@ -25,9 +25,9 @@ export const about = {
 export type Value = { name: string; why: Text; example: Text; withOthers: Text };
 
 export const learnMore = {
-  whoIWantToBe: "Someone creative, and driven but very knowledgable",
+  whoIWantToBe: "Someone creative, driven and very knowledgeable",
   strengths:
-    "I am a highly driven, loyal and knowledgeable worker. Personally, I don't come from a wealthy family; in fact, the men in my family are all builders on the west coast of Ireland, so I know what real work looks like. I understand what it takes to make a good worker: not just talent in their craft, but strength of character and pride in their work. Coming from this kind of background, I also understand what it means to work tirelessly to provide a better life for yourself and your loved ones. This is ultimately what drives me. As a software engineer, I strive to push myself to be a better programmer and a better man every day, not necessarily to reach a specific end goal, but to work as hard as I can for what I believe in. In my work life, I will stop at nothing to provide what I know is my best work, always. That is one thing my father always told me: take pride in your work and never do anything in half measures.",
+    "I am a highly driven, loyal and knowledgeable worker. I don't come from a wealthy background; the men in my family are all builders on the west coast of Ireland, so I know what real work looks like. I understand what it takes to make a good worker: not just talent in their craft, but strength of character and pride in their work. Coming from this kind of background, I also understand what it means to work tirelessly to provide a better life for yourself and your loved ones. This is ultimately what drives me. As a software engineer, I strive to push myself to be a better programmer and a better man every day, not necessarily to reach a specific end goal, but to work as hard as I can for what I believe in. In my working life, I always strive to deliver my very best work. That is one thing my father always told me: take pride in your work and never do anything in half measures.",
   aspirations:
     "Ultimately, to work on a big open-source project. I don't believe in chasing a specific career solely for monetary gain; rather, when I'm at a comfortable stage in my career, I would like to transition into a senior software development role in an open-source project, because of how it aligns with my values. I believe that software should be for everyone, and everyone should be able to use the same high-quality software that doesn't seek to control them or gain from them. Personally, this type of work would fulfil me and give me more meaning than any other.",
   values: [
@@ -43,7 +43,7 @@ export const learnMore = {
       name: "Curiosity",
       why: "In the world of AI, I believe the unique thought of the human mind is more important than ever. As a software engineer, at a time when a program can write better boilerplate code than most developers in less time, what sets us apart from any LLM or other developer is our own unique perspective. In life, we should be open to experience and willing to learn, because it is this curiosity that gives us our own unique outlook on the problems we encounter.",
       example:
-        "I became interested in Bitcoin because of a story I heard about my cousin from around 2010, when he begged his parents to spend all of his Communion money on this newfangled type of \"crypto\" currency. That story stuck with me, and it made me want to understand what Bitcoin actually was. I began reading about how the network works and ended up going down rabbit hole after rabbit hole: how transactions are verified, why it has no central authority, and how people around the world maintain it together. That exploration deepened my interest in free software and the open-source community, and it led me to build Bitcoin-adjacent projects of my own, such as snareWallet.",
+        "I became interested in Bitcoin because of a story I heard about my cousin from around 2010, when he begged his parents to spend all of his Communion money on a new digital currency called Bitcoin. That story stuck with me, and it made me want to understand what Bitcoin actually was. I began reading about how the network works and kept digging deeper: how transactions are verified, why it has no central authority, and how people around the world maintain it together. That exploration deepened my interest in free software and the open-source community, and it led me to build Bitcoin-adjacent projects of my own, such as snareWallet.",
       withOthers:
         "This curiosity, and the ethos I have developed through it, helps me to be more open-minded to new ideas and concepts, and to approach the way I build with a more communal mindset: software should not try to maliciously profit from its users.",
     },
@@ -62,7 +62,7 @@ export const learnMore = {
 export type Talk = {
   speaker: string;
   when: string;
-  notes: string[] | null; // your notes, word for word; HTML-free, **bold** marks a lead-in
+  notes: string[] | null; // your notes from the talk; **bold** marks a lead-in
   keyMessage: Text;
   surprised: Text;
   challenged: Text;
@@ -90,12 +90,12 @@ export const talks: Talk[] = [
     speaker: "Roisin Lyons",
     when: "Values workshop",
     notes: [
-      "Hofstede's Onion",
-      "People's actions VS what they say",
-      "Who are you outside of work vs who are you and who do you see yourself becoming as a software engineer",
-      "Every time you write code, post on LinkedIn or show up to anything you represent ISE",
-      "Where to meet people and network through ISE: Residency, Career Connect, Hackathons, Open Days and Outreach, LinkedIn, Guest Speakers",
-      "Leadership starts in behaviour",
+      "Hofstede's Onion model of culture",
+      "People's actions versus what they say",
+      "Who you are outside work, who you are at work, and who you see yourself becoming as a software engineer",
+      "Every time you write code, post on LinkedIn or attend an event, you represent ISE",
+      "Networking opportunities through ISE: residency, Career Connect, hackathons, open days and outreach, LinkedIn and guest speakers",
+      "Leadership starts with behaviour",
     ],
     keyMessage:
       "Your values show in what you do more than in what you say, and every time you write code, post on LinkedIn or show up to something, you represent ISE.",
@@ -110,11 +110,11 @@ export const talks: Talk[] = [
     speaker: "Gillian Place",
     when: "Wed 25 Nov 2026",
     notes: [
-      "**The time is now:** Go off and try shit and travel now when you have less responsibilities (no bills, no kids, etc)",
-      "Make sure you have the support of your company when going through a big life decision",
-      "**Combine your interests:** Work for a company in a vein you're actually interested in (Everyone needs software)",
-      "When it comes to residency, try a full range of different companies, this is an opportunity to experiment",
-      "**Project management:** Scope/Cost/Time",
+      "**The time is now:** take risks and travel while you have fewer responsibilities, such as bills or dependants",
+      "Make sure your employer supports you when you face a major life decision",
+      "**Combine your interests:** work for a company in a field you genuinely care about, since every industry needs software",
+      "Treat residency as a chance to experiment by trying a wide range of companies",
+      "**Project management:** balance scope, cost and time",
     ],
     keyMessage:
       "Now is the time to experiment, while you have fewer responsibilities: use residency to try a full range of companies, and work somewhere whose field genuinely interests you.",
@@ -129,9 +129,9 @@ export const talks: Talk[] = [
     speaker: "Phillip Clarke",
     when: "Wed 25 Nov 2026",
     notes: [
-      "**Interview advice:** Work on your professional brand => Control what you can going in, ie professional presence",
-      "NETWORK: Both within ISE and outside (You don't know if one of the people in the years above will be on the board of the company you want to work for)",
-      "**LinkedIn:** DON'T BE ON IT LOADS => Being active on LinkedIn shows that you're not being active on projects and actually working => LARP",
+      "**Interview advice:** build your professional brand and control what you can, such as your professional presence",
+      "**Network** within ISE and beyond it: someone in the years above you could one day sit on the board of a company you apply to",
+      "**LinkedIn:** use it in moderation. Constant activity there can suggest you aren't busy with real projects and work",
     ],
     keyMessage:
       "Control what you can by building a professional brand and a network inside and outside ISE, without letting time on LinkedIn replace real project work.",
@@ -146,12 +146,12 @@ export const talks: Talk[] = [
     speaker: "Sinead English, HILT",
     when: "Interview skills · Mon 30 Nov 2026",
     notes: [
-      "NEVER LEARN ANYTHING OFF BY HEART",
-      "**Building block approach**, tell me about yourself in ~2 mins: Education, Work Experience, Skillset, Strong finish at the end",
-      "**Key element to success => STRUCTURE.** STAR (R) method: Situation, Task, Action, Result, Reflection",
-      "Try not to keep building the scene, be direct and say what you did. Don't bore the interviewer. Make the practice match the task. Slow down and don't be afraid of the silence",
-      "**Do:** use the past tense, vary the scenarios, put yourself at the centre of the story, quantify the result where possible, practice out loud",
-      "**Don't:** make them up or get AI to make them up for you, go too far back into the past, learn them off by heart",
+      "Never learn answers off by heart",
+      "**Building block approach** to “Tell me about yourself” (about two minutes): education, work experience, skill set, and a strong finish",
+      "**Structure is the key to success.** The STARR method: Situation, Task, Action, Result, Reflection",
+      "Be direct about what you did rather than over-describing the scene, keep the interviewer engaged, make your practice match the real task, and slow down: don't be afraid of silence",
+      "**Do:** use the past tense, vary your examples, put yourself at the centre of the story, quantify results where possible, and practise out loud",
+      "**Don't:** invent examples or have AI invent them, reach too far into the past, or learn answers off by heart",
     ],
     keyMessage:
       "Structure is what makes an interview answer work: build it from blocks and the STARR method, practise out loud, and never learn answers off by heart.",
@@ -166,12 +166,12 @@ export const talks: Talk[] = [
     speaker: "Tines hackathon Q&A",
     when: "Tines × ISE Innovation Challenge",
     notes: [
-      "**\"How important is it for a new graduate to be able to write nad read code\"**: Less important day to day, still very valuable to know but the AI takes the dog work out of it",
-      "**\"Work from home or on site?\"**: Kind of up to you, what ever works, can start off",
-      "**Tips to ISE students:** Take projects seriously. Go to hackathons, events and talks. Good for linked in and helps networking",
+      "**How important is it for new graduates to read and write code?** Less important day to day, as AI now handles much of the routine work, but still very valuable",
+      "**Remote or on site?** Flexible: whichever works best for you",
+      "**Tips for ISE students:** take projects seriously, and attend hackathons, events and talks. They strengthen both your LinkedIn profile and your network",
     ],
     keyMessage:
-      "Reading and writing code matters less day to day now that AI takes the grunt work out of it, but taking projects seriously and going to hackathons, events and talks is still how you build a network.",
+      "Reading and writing code matters less day to day now that AI handles much of the routine work, but taking projects seriously and going to hackathons, events and talks is still how you build a network.",
     surprised:
       "Hearing a fast-growing engineering company say that reading and writing code matters less day to day for graduates, now that AI takes on much of the routine work.",
     challenged:
@@ -218,7 +218,7 @@ export const activities: Activity[] = [
     summary:
       "I play the society's weekly traditional Irish sessions and its open mic, and help organise gigs with other members, both on campus and in town.",
     contribution:
-      "I've played many different instruments for a long time, but my first was the mandolin, at around age 10. It became my life's passion outside the programming world, and it's still the thing that grounds me in the busy world of ISE. I don't get to play as much as I'd like any more, but I'm still heavily involved with the Music Society here at UL. I've played many styles: bass in a blues rock trio, guitar in a trad folk group and lead guitar in a groove metal band. Now I mainly play the styles I've loved the longest, bluegrass and trad, and I play regular gigs on the five-string banjo in venues like Pharmacia with a fellow society member. I also help organise and manage the trad side of the society: I gather tune lists and sets for the weekly trad session we host in Stables, and I help register attendance at the weekly open mic with another ISE student who's also a Music Soc member.",
+      "I've played many different instruments for a long time, but my first was the mandolin, at around age 10. It became my life's passion outside the programming world, and it's still the thing that grounds me in the busy world of ISE. I don't get to play as much as I'd like any more, but I'm still heavily involved with the Music Society here at UL. I've played many styles: bass in a blues rock trio, guitar in a trad folk group and lead guitar in a groove metal band. Now I mainly play the styles I've loved the longest, bluegrass and trad, and I play regular gigs on the five-string banjo in venues like Pharmacia with a fellow society member. I also help organise and manage the trad side of the society: I gather tune lists and sets for the weekly trad session we host in Stables, and I help register attendance at the weekly open mic with another ISE student who is also a Music Society member.",
     impactOnOthers:
       "The tune lists and sets I put together give everyone at the weekly trad session something to play from, so newer players can join in instead of sitting out. Running attendance at the open mic helps it run smoothly, so more people get a turn on stage.",
     impactOnMe:
@@ -246,7 +246,7 @@ export const activities: Activity[] = [
     title: "Whop hackathon: HashedBlock",
     summary: "My Whopathon entry: a crypto education platform, built for the Whop hackathon.",
     contribution:
-      "HashedBlock is a lighthearted, shelved project made with the Whop AI tool during John Hill's visit to ISE on behalf of Whop. The Whopathon had us building businesses and software at the same time, and I felt compelled to make this crypto education platform because of a problem I've faced myself: Bitcoin and crypto are quite verbose in their whitepapers, and as a free software guy, I believe they should be accessible to anyone. HashedBlock seeks to solve that. I found the Whop tools massively intuitive and easy to start with, so you can let your ideas do the work.",
+      "HashedBlock is an experimental project, now shelved, that I built with Whop's AI tools during John Hill's visit to ISE on behalf of Whop. The Whopathon had us building businesses and software at the same time, and I felt compelled to make this crypto education platform because of a problem I've faced myself: Bitcoin and crypto are quite verbose in their whitepapers, and as a free software advocate, I believe they should be accessible to anyone. HashedBlock seeks to solve that. I found Whop's tools very intuitive and quick to start with, which let me focus on the idea itself.",
     impactOnOthers:
       "It's aimed at anyone put off by how dense Bitcoin and crypto writing can be, giving them a plain-language way into the subject.",
     impactOnMe:
@@ -275,7 +275,7 @@ export const development: Development[] = [
     slug: "space-blog",
     situation: "A space-themed Astro blog with a full CI/CD pipeline on AWS.",
     learning:
-      "The majesty of CI/CD pipelines. This was my formal introduction to a workflow like this through GitHub, and all the tools at my disposal blew my mind.",
+      "The power of CI/CD pipelines. This was my formal introduction to this kind of workflow through GitHub, and the range of tools available opened my eyes to what automation can do.",
     application:
       "I'll use this kind of workflow in every project I work on from now on. It's a highly customisable, intuitive way to build and ship code from your own system.",
     nextStep: "The blog itself is finished. Its pipeline is now the template I start new projects from.",
@@ -289,7 +289,7 @@ export const development: Development[] = [
     application:
       "I've built a working terminal UI that generates a wallet seed phrase and uses the wallet's public and private keys to send and receive coins on Bitcoin's Signet test network, funded from faucets.",
     nextStep:
-      "Ultimately, I want to strengthen the project's security, build a GUI and a cleaner build to make it easier to use, and then connect it to Mainnet to send and receive real sats for the first time.",
+      "Ultimately, I want to strengthen the project's security, build a GUI and a cleaner build to make it easier to use, and then connect it to Mainnet to send and receive real bitcoin for the first time.",
   },
 ];
 
@@ -298,13 +298,13 @@ export type Goal = { goal: Text; why: Text; actions: Text; target: Text };
 
 export const goals: Goal[] = [
   {
-    goal: "Bigger LinkedIn presence: posts, comments etc",
+    goal: "Build a stronger LinkedIn presence through regular posts and comments",
     why: "Employers and people in the years above me will look me up, so my real work should be visible, without LinkedIn replacing the work itself.",
     actions: "Post once for every project I finish or event I take part in, and connect with every speaker and teammate I meet.",
     target: "One post a month, from January 2027",
   },
   {
-    goal: "Find a problem and try to come up with an idea for a startup",
+    goal: "Identify a real problem and develop a startup idea around it",
     why: "Startups match my ethos of ownership and responsibility, and Dr Dierberger's talk showed me good ideas need space to grow.",
     actions: "Keep a running list of problems I run into, talk to five people affected by the best one, and build a small prototype.",
     target: "September 2027",
@@ -317,7 +317,7 @@ export const goals: Goal[] = [
   },
   {
     goal: "Take snareWallet to Mainnet",
-    why: "Sending real sats with software I wrote myself is the best test of everything I've learned about security and cryptography.",
+    why: "Sending real bitcoin with software I wrote myself is the best test of everything I've learned about security and cryptography.",
     actions: "Harden the wallet's security, add a GUI and a cleaner build, then make a first small Mainnet transaction.",
     target: "December 2027",
   },
@@ -326,7 +326,7 @@ export const goals: Goal[] = [
 export type Resource = { title: Text; why: Text; href?: string };
 
 export const readingList: Resource[] = [
-  { title: "Kitchen Confidential – Anthony Bourdain", why: "A blunt look at hard graft and kitchen culture that reminds me what real work and a good team look like." },
+  { title: "Kitchen Confidential – Anthony Bourdain", why: "An honest account of hard work and kitchen culture that reminds me what real graft and a strong team look like." },
   { title: "Refactoring – Martin Fowler, with Kent Beck", why: "The standard guide to improving existing code safely, one small step at a time." },
   { title: "CoRecursive (podcast)", why: "Interviews with the people behind real software, showing how good engineers think and what they learned the hard way." },
   { title: "The Creative Act – Rick Rubin", why: "On creativity and giving ideas space to grow, which ties in with what Dr Dierberger said about entrepreneurship." },
