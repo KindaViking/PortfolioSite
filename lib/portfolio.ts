@@ -18,7 +18,7 @@ export const about = {
   },
   careerInterests:
     "In my career, I would love the opportunity to work with colossal multinational software giants such as Stripe, Intel or Openchip, but I would also love to take the ISE opportunity to work with some startups too. Startups align so much with my ethos: direct ownership, responsibility and control would inspire me while working on tasks, and you really get a sense of that at a smaller company. My dream one day, however, would be to work on a really important open-source titan like the Linux kernel, Bitcoin Core, or maybe even the Go language or the GNU Project.",
-  photo: todo("YOUR PROFESSIONAL PHOTOGRAPH"),
+  photo: { src: "/images/callum.jpg", alt: "Callum Bourke" },
 };
 
 // ---------- 2. Learn more ----------

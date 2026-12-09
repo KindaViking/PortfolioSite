@@ -61,7 +61,9 @@ export default function Home() {
         </div>
 
         <div className="flex min-w-0 flex-[1_1_400px] flex-col items-stretch gap-10">
-          <Polaroid alt={about.photo.todo} rotate="2deg" />
+          <div className="w-full max-w-[280px] self-center">
+            <Polaroid src={about.photo.src} alt={about.photo.alt} rotate="2deg" portrait />
+          </div>
 
           <div className="idx" style={{ rotate: "-1deg" }}>
             <Pin color="amber" />
