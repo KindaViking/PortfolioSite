@@ -70,7 +70,15 @@ export type Talk = {
   photo?: { src: string; alt: string; caption: string };
 };
 
-export const talks: Talk[] = [
+// A shorter talk: a brief summary and a photo, with no full reflection
+export type BriefTalk = {
+  speaker: string;
+  when: string;
+  brief: string[]; // **bold** marks a lead-in
+  photo: { src: string; alt: string; caption: string };
+};
+
+export const talks: (Talk | BriefTalk)[] = [
   {
     speaker: "Dr George Dierberger",
     when: "Entrepreneurship talk",
@@ -85,6 +93,23 @@ export const talks: Talk[] = [
       "That a good idea needs room as much as it needs effort. I tend to measure progress by how much I'm building, but the talk made the case that creative ideas come from giving your mind space, not from filling every hour.",
     careerImpact:
       "If I start a company one day, I want it driven by making the best product I can, not by revenue targets, and I'll protect time to step back and think rather than only execute.",
+    photo: {
+      src: "/images/george-dierberger.jpg",
+      alt: "Dr George Dierberger presenting “How to do Everything right and still fail”",
+      caption: "“How to do Everything right and still fail”, 18 Nov",
+    },
+  },
+  {
+    speaker: "Eoin O'Brien",
+    when: "Wed 18 Nov 2026",
+    brief: [
+      "In “Problems, Pivots, Profits: 10 Years of Starting Things”, Eoin O'Brien talked about his journey through college and his work with startups such as Stokka and Tracworx.",
+    ],
+    photo: {
+      src: "/images/eoin-obrien.jpg",
+      alt: "Eoin O'Brien presenting “Problems, Pivots, Profits: 10 Years of Starting Things”",
+      caption: "“Problems, Pivots, Profits”, 18 Nov",
+    },
   },
   {
     speaker: "Roisin Lyons",
@@ -141,6 +166,24 @@ export const talks: Talk[] = [
       "One of my own goals is a bigger LinkedIn presence, so it made me rethink how I go about it: posting about real work rather than posting for the sake of it.",
     careerImpact:
       "I'll put my effort into projects first and let LinkedIn reflect them. I'll also treat networking inside and outside ISE as long-term, since people in the years above me could end up on the boards of companies I apply to.",
+    photo: {
+      src: "/images/phillip-clarke.jpg",
+      alt: "Phillip Clarke",
+      caption: "Phillip Clarke",
+    },
+  },
+  {
+    speaker: "Brian Flynn, Shannonside Capital",
+    when: "Investment capital",
+    brief: [
+      "Brian Flynn's talk was about investment capital: how a firm like Shannonside Capital works with software companies, and how companies such as Zooplus grow over time.",
+      "**Barriers to entry:** demand-driven (switching cost, search cost and habit) and supply-driven (access to low-cost supplies, economies of scale and patents)",
+    ],
+    photo: {
+      src: "/images/shannonside-capital.jpg",
+      alt: "Brian Flynn of Shannonside Capital presenting a slide on barriers to entry",
+      caption: "Brian Flynn on barriers to entry",
+    },
   },
   {
     speaker: "Sinead English, HILT",
@@ -161,6 +204,11 @@ export const talks: Talk[] = [
       "Keeping my examples direct. My instinct is to build the scene, but STARR puts the focus on what I actually did and what came of it, with a number where possible.",
     careerImpact:
       "I'm using the building block approach and STARR to prepare for my mock interview on the 9th of December, practising out loud with real examples from my work and projects.",
+    photo: {
+      src: "/images/sinead-english.jpg",
+      alt: "Sinead English presenting to ISE students",
+      caption: "Sinead English with ISE students",
+    },
   },
   {
     speaker: "Tines hackathon Q&A",
@@ -183,6 +231,20 @@ export const talks: Talk[] = [
       alt: "The Tines team presenting to ISE students during the hackathon",
       caption: "The Tines talk at the hackathon",
     },
+  },
+];
+
+// Other sessions I attended, shown as a photo strip
+export const otherSessions: { src: string; alt: string; caption: string }[] = [
+  {
+    src: "/images/ise-week-one.jpg",
+    alt: "ISE third-year students speaking at the Week 1 CareersLab introduction",
+    caption: "ISE third years at the Week 1 introduction",
+  },
+  {
+    src: "/images/ise-insights.jpg",
+    alt: "Older ISE students sharing their residency experience at ISE Insights",
+    caption: "ISE Insights: older students on residency",
   },
 ];
 
