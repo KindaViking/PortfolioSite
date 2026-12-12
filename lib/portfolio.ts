@@ -173,19 +173,6 @@ export const talks: (Talk | BriefTalk)[] = [
     },
   },
   {
-    speaker: "Brian Flynn, Shannonside Capital",
-    when: "Investment capital",
-    brief: [
-      "Brian Flynn's talk was about investment capital: how a firm like Shannonside Capital works with software companies, and how companies such as Zooplus grow over time.",
-      "**Barriers to entry:** demand-driven (switching cost, search cost and habit) and supply-driven (access to low-cost supplies, economies of scale and patents)",
-    ],
-    photo: {
-      src: "/images/shannonside-capital.jpg",
-      alt: "Brian Flynn of Shannonside Capital presenting a slide on barriers to entry",
-      caption: "Brian Flynn on barriers to entry",
-    },
-  },
-  {
     speaker: "Sinead English, HILT",
     when: "Interview skills · Mon 30 Nov 2026",
     notes: [
@@ -210,7 +197,49 @@ export const talks: (Talk | BriefTalk)[] = [
       caption: "Sinead English with ISE students",
     },
   },
+];
+
+// Other sessions I attended, shown as a photo strip
+export const otherSessions: { src: string; alt: string; caption: string }[] = [
   {
+    src: "/images/ise-week-one.jpg",
+    alt: "ISE third-year students speaking at the Week 1 CareersLab introduction",
+    caption: "ISE third years at the Week 1 introduction",
+  },
+  {
+    src: "/images/ise-insights.jpg",
+    alt: "Older ISE students sharing their residency experience at ISE Insights",
+    caption: "ISE Insights: older students on residency",
+  },
+];
+
+// ---------- 4. Professional & industry ----------
+export const industry = {
+  mockInterviews: {
+    slots: ["Slot 1 · Wed 9 Dec", "Slot 2 · Wed 16 Dec"],
+    note: "I'm preparing with the building block approach and STARR method from Sinead English's session, practising my answers out loud rather than learning them off by heart." as Text,
+  },
+};
+
+// Hackathons and industry talks shown on the Professional & industry page
+export const tinesHackathon: { event: Activity; talk: Talk } = {
+  event: {
+    title: "Tines hackathon: headCount",
+    summary:
+      "Our team entry, headCount: themed private-event invites that collect payments, built on Tines. It won the **Most technically impressive** prize.",
+    contribution: "Organiser and team member: I helped pull the team together and keep us on track through the build and our pitch and demo.",
+    impactOnOthers:
+      "Keeping the team organised meant everyone could focus on their part of the build, and together we produced something that won Most technically impressive.",
+    impactOnMe:
+      "Winning gave me real confidence in what I can build under pressure, and it has made me far more motivated to compete at events like this.",
+    skills: "Teamwork, organising a team under time pressure, building automated workflows in Tines, and pitching a product with a live demo.",
+    photo: {
+      src: "/images/tines-prize.jpg",
+      alt: "Callum and his team holding the Most technically impressive certificate",
+      caption: "Most technically impressive, Tines × ISE Innovation Challenge",
+    },
+  },
+  talk: {
     speaker: "Tines hackathon Q&A",
     when: "Tines × ISE Innovation Challenge",
     notes: [
@@ -232,36 +261,40 @@ export const talks: (Talk | BriefTalk)[] = [
       caption: "The Tines talk at the hackathon",
     },
   },
-];
+};
 
-// Other sessions I attended, shown as a photo strip
-export const otherSessions: { src: string; alt: string; caption: string }[] = [
-  {
-    src: "/images/ise-week-one.jpg",
-    alt: "ISE third-year students speaking at the Week 1 CareersLab introduction",
-    caption: "ISE third years at the Week 1 introduction",
-  },
-  {
-    src: "/images/ise-insights.jpg",
-    alt: "Older ISE students sharing their residency experience at ISE Insights",
-    caption: "ISE Insights: older students on residency",
-  },
-];
-
-// ---------- 4. Professional & industry ----------
-export const industry = {
-  careerConnect: {
-    expectations: todo("YOUR WORDS") as Text,
-    learned: todo("YOUR WORDS") as Text,
-    standout: todo("WHO YOU TALKED TO AND WHAT STUCK WITH YOU") as Text,
-    actions: todo("YOUR NEXT STEPS") as Text,
-    photo: todo("PHOTO FROM CAREER CONNECT"),
-  },
-  mockInterviews: {
-    slots: ["Slot 1 · Wed 9 Dec", "Slot 2 · Wed 16 Dec"],
-    note: "I'm preparing with the building block approach and STARR method from Sinead English's session, practising my answers out loud rather than learning them off by heart." as Text,
+export const whopathon: Activity = {
+  title: "Whop hackathon: HashedBlock",
+  summary: "My Whopathon entry: a crypto education platform, built for the Whop hackathon.",
+  contribution:
+    "HashedBlock is an experimental project, now shelved, that I built with Whop's AI tools during John Hill's visit to ISE on behalf of Whop. The Whopathon had us building businesses and software at the same time, and I felt compelled to make this crypto education platform because of a problem I've faced myself: Bitcoin and crypto are quite verbose in their whitepapers, and as a free software advocate, I believe they should be accessible to anyone. HashedBlock seeks to solve that. I found Whop's tools very intuitive and quick to start with, which let me focus on the idea itself.",
+  impactOnOthers:
+    "It's aimed at anyone put off by how dense Bitcoin and crypto writing can be, giving them a plain-language way into the subject.",
+  impactOnMe:
+    "It was my first time building a business and its software at the same time, and it showed me that an idea doesn't need a huge build to be tested.",
+  skills: "Product thinking, rapid prototyping with no-code tools, and explaining technical subjects simply.",
+  photo: {
+    src: "/images/whopathon.jpg",
+    alt: "ISE students cheering at the Whopathon",
+    caption: "The Whopathon at ISE",
   },
 };
+
+export const industryTalks: BriefTalk[] = [
+  {
+    speaker: "Brian Flynn, Shannonside Capital",
+    when: "Investment capital",
+    brief: [
+      "Brian Flynn's talk was about investment capital: how a firm like Shannonside Capital works with software companies, and how companies such as Zooplus grow over time.",
+      "**Barriers to entry:** demand-driven (switching cost, search cost and habit) and supply-driven (access to low-cost supplies, economies of scale and patents)",
+    ],
+    photo: {
+      src: "/images/shannonside-capital.jpg",
+      alt: "Brian Flynn of Shannonside Capital presenting a slide on barriers to entry",
+      caption: "Brian Flynn on barriers to entry",
+    },
+  },
+];
 
 // ---------- 5. Beyond the classroom ----------
 export type Activity = {
@@ -287,34 +320,6 @@ export const activities: Activity[] = [
       "Helping plan these events has certainly improved my multitasking and organisation, but more than anything, learning how to network has been my biggest takeaway. Finding new people to play music with means meeting strangers and negotiating, which is a hugely useful skill in ISE. I love playing experimental and innovative music, and finding like-minded people who are on the same page about what we should write and play is reflected directly in software development. Recruiting members for a new band with a particular vision is exactly like embarking on a new startup.",
     skills: "Multitasking, organisation, networking and negotiating.",
     photo: todo("PHOTO FROM A SESSION, OPEN MIC OR GIG"),
-  },
-  {
-    title: "Tines hackathon: headCount",
-    summary:
-      "Our team entry, headCount: themed private-event invites that collect payments, built on Tines. It won the **Most technically impressive** prize.",
-    contribution: "Organiser and team member: I helped pull the team together and keep us on track through the build and our pitch and demo.",
-    impactOnOthers:
-      "Keeping the team organised meant everyone could focus on their part of the build, and together we produced something that won Most technically impressive.",
-    impactOnMe:
-      "Winning gave me real confidence in what I can build under pressure, and it has made me far more motivated to compete at events like this.",
-    skills: "Teamwork, organising a team under time pressure, building automated workflows in Tines, and pitching a product with a live demo.",
-    photo: {
-      src: "/images/tines-prize.jpg",
-      alt: "Callum and his team holding the Most technically impressive certificate",
-      caption: "Most technically impressive, Tines × ISE Innovation Challenge",
-    },
-  },
-  {
-    title: "Whop hackathon: HashedBlock",
-    summary: "My Whopathon entry: a crypto education platform, built for the Whop hackathon.",
-    contribution:
-      "HashedBlock is an experimental project, now shelved, that I built with Whop's AI tools during John Hill's visit to ISE on behalf of Whop. The Whopathon had us building businesses and software at the same time, and I felt compelled to make this crypto education platform because of a problem I've faced myself: Bitcoin and crypto are quite verbose in their whitepapers, and as a free software advocate, I believe they should be accessible to anyone. HashedBlock seeks to solve that. I found Whop's tools very intuitive and quick to start with, which let me focus on the idea itself.",
-    impactOnOthers:
-      "It's aimed at anyone put off by how dense Bitcoin and crypto writing can be, giving them a plain-language way into the subject.",
-    impactOnMe:
-      "It was my first time building a business and its software at the same time, and it showed me that an idea doesn't need a huge build to be tested.",
-    skills: "Product thinking, rapid prototyping with no-code tools, and explaining technical subjects simply.",
-    photo: todo("PHOTO OR SCREENSHOT"),
   },
 ];
 

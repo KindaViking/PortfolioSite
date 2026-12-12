@@ -104,12 +104,14 @@ export function Polaroid({
   caption,
   rotate = "-2deg",
   portrait = false,
+  wide = false,
 }: {
   src?: string;
   alt: string;
   caption?: string;
   rotate?: string;
   portrait?: boolean;
+  wide?: boolean;
 }) {
   return (
     <figure className={`polaroid m-0 w-full ${caption ? "polaroid-captioned" : ""}`} style={{ rotate }}>
@@ -118,10 +120,10 @@ export function Polaroid({
         <Image
           src={src}
           alt={alt}
-          width={portrait ? 800 : 1400}
-          height={portrait ? 1000 : 1050}
+          width={portrait ? 800 : wide ? 1600 : 1400}
+          height={portrait ? 1000 : wide ? 900 : 1050}
           sizes={portrait ? "280px" : "(max-width: 768px) 90vw, 480px"}
-          className={`block h-auto w-full object-cover ${portrait ? "aspect-[4/5]" : "aspect-[4/3]"}`}
+          className={`block h-auto w-full object-cover ${portrait ? "aspect-[4/5]" : wide ? "aspect-[16/9]" : "aspect-[4/3]"}`}
         />
       ) : (
         <div className="typed flex aspect-[4/3] items-center justify-center bg-[#1c2420] p-3 text-center text-sm text-[#e0a39e]">
