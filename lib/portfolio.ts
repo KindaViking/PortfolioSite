@@ -319,7 +319,11 @@ export const activities: Activity[] = [
     impactOnMe:
       "Helping plan these events has certainly improved my multitasking and organisation, but more than anything, learning how to network has been my biggest takeaway. Finding new people to play music with means meeting strangers and negotiating, which is a hugely useful skill in ISE. I love playing experimental and innovative music, and finding like-minded people who are on the same page about what we should write and play is reflected directly in software development. Recruiting members for a new band with a particular vision is exactly like embarking on a new startup.",
     skills: "Multitasking, organisation, networking and negotiating.",
-    photo: todo("PHOTO FROM A SESSION, OPEN MIC OR GIG"),
+    photo: {
+      src: "/images/music-society.jpg",
+      alt: "Two musicians playing an acoustic set, one singing and one on guitar, in a dimly lit venue",
+      caption: "Live music with the Music Society",
+    },
   },
 ];
 
@@ -410,4 +414,11 @@ export const lookingBack = {
 } as { identity: Text; impression: Text; stillDeveloping: Text };
 
 export const aiDeclaration: Text =
-  "I used Claude (Anthropic) while preparing this portfolio. It designed and coded the website, checked my writing for spelling and grammar, and drafted parts of the reflective text from my own notes and answers, including the talk reflections, some value examples, my goals and the reading list notes. I reviewed and edited everything, and the experiences, opinions and notes are my own.";
+  "I used Claude while preparing this portfolio. All thoughts, opinions and observations are my own but I made use of the LLM to help me design the front end of the site and to code it. All notes on talks etc are my own as taken on the day of each talk through Doom Emacs Org Mode";
+
+// Plagiarism declaration, as worded in the Careers Lab brief
+export const plagiarismDeclaration = {
+  text: "I declare that this material, which I now submit for assessment, is entirely my own work and has not been taken from the work of others, save and to the extent that such work has been cited and acknowledged within the text. I understand that plagiarism, collusion, and copying are grave and serious offences in the university and accept the penalties that would be imposed should I engage in plagiarism, collusion or copying. I understand that any use of AI or AI-assisted tools must be declared fully. I have read and understood the Assignment Regulations set out in the module documentation. This assignment, or any part of it, has not been previously submitted by me or any other person for assessment on this or any other course of study.",
+  signed: "Callum Bourke",
+  id: todo("26438704") as Text,
+};

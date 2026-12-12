@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Board, FieldCard, PageTitle, Pin, SectionSign, Tape, Txt } from "@/components/board";
-import { aiDeclaration, goals, lookingBack, readingList } from "@/lib/portfolio";
+import { aiDeclaration, goals, lookingBack, plagiarismDeclaration, readingList } from "@/lib/portfolio";
 
 export const metadata: Metadata = { title: "Where am I going next?" };
 
@@ -96,6 +96,20 @@ export default function WhatsNextPage() {
           <h2 className="m-0 font-serif text-[22px] font-bold">Declaration of Generative AI and AI-assisted technologies</h2>
           <p className="mt-3 mb-0 text-base leading-relaxed">
             <Txt value={aiDeclaration} />
+          </p>
+        </div>
+      </section>
+
+      <section id="plagiarism-declaration" className="mt-12 scroll-mt-8">
+        <div className="idx max-w-[760px]" style={{ rotate: "0.3deg" }}>
+          <Pin />
+          <h2 className="m-0 font-serif text-[22px] font-bold">Plagiarism Declaration – ISE 2026</h2>
+          <p className="mt-3 mb-0 text-base leading-relaxed">{plagiarismDeclaration.text}</p>
+          <p className="typed mt-4 mb-0 text-[15px] leading-[1.8]">
+            <span className="block">Signed: {plagiarismDeclaration.signed}</span>
+            <span className="block">
+              ID: <Txt value={plagiarismDeclaration.id} />
+            </span>
           </p>
         </div>
       </section>
